@@ -5,8 +5,8 @@
 @section('content')
   <div class="mx-auto grid max-w-md gap-6 py-6 sm:py-10">
     <div>
-      <h1 class="text-2xl font-semibold tracking-tight text-ink">Daftar akun siswa</h1>
-      <p class="mt-1 text-sm text-muted">Setelah mendaftar, kamu bisa mengisi pengajuan bantuan biaya pendidikan.</p>
+      <h1 class="text-heading font-semibold text-ink">Daftar akun siswa</h1>
+      <p class="mt-1 text-body text-muted">Setelah mendaftar, kamu bisa mengisi pengajuan bantuan biaya pendidikan.</p>
     </div>
 
     <form method="POST" action="{{ route('register.store') }}" class="card grid gap-4 p-6">
@@ -38,7 +38,7 @@
       <button type="submit" class="btn btn-primary btn-block">Daftar sebagai siswa</button>
     </form>
 
-    <p class="text-center text-sm text-muted">
+    <p class="text-center text-body-sm text-muted">
       Sudah punya akun?
       <a href="{{ route('login') }}" class="font-medium text-accent underline underline-offset-2 hover:text-accent-strong">Masuk di sini</a>
     </p>

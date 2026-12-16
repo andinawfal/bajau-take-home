@@ -6,9 +6,9 @@
   <div class="grid gap-6">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <a href="{{ route('operator.applications.index') }}" class="text-sm font-medium text-accent underline-offset-2 hover:underline">← Kembali ke daftar pengajuan</a>
-        <h1 class="mt-2 text-2xl font-semibold tracking-tight text-ink">Detail Pengajuan</h1>
-        <p class="mt-1 text-sm text-muted">{{ $application->user->name }} · NISN {{ $application->nisn }} · Kelas {{ $application->class_name }}</p>
+        <a href="{{ route('operator.applications.index') }}" class="text-body-sm font-medium text-accent underline-offset-2 hover:underline">← Kembali ke daftar pengajuan</a>
+        <h1 class="mt-2 text-heading font-semibold text-ink">Detail Pengajuan</h1>
+        <p class="mt-1 text-body text-muted">{{ $application->user->name }} · NISN {{ $application->nisn }} · Kelas {{ $application->class_name }}</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         @include('partials.status-badge', ['status' => $application->status])
@@ -18,8 +18,8 @@
     <section class="card p-6">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 class="text-base font-semibold text-ink">Ringkasan proses</h2>
-          <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
+          <h2 class="text-subheading font-medium text-ink">Ringkasan proses</h2>
+          <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-caption text-muted">
             <span>Dikirim: <strong class="font-medium text-graphite">{{ $application->submitted_at?->translatedFormat('d M Y H:i') ?? '-' }}</strong></span>
             @if ($application->verified_at)
               <span>Diverifikasi: <strong class="font-medium text-graphite">{{ $application->verified_at->translatedFormat('d M Y H:i') }}</strong></span>
@@ -46,8 +46,8 @@
       @if ($application->status === \App\Enums\ApplicationStatus::Submitted)
         <div class="mt-5 grid gap-4 lg:grid-cols-2">
           <div class="rounded-lg border border-line bg-paper p-4">
-            <h3 class="text-sm font-semibold text-ink">Verifikasi & Hitung Skor</h3>
-            <p class="mt-1 text-xs leading-relaxed text-muted">Pastikan keempat dokumen valid. Sistem akan menghitung skor, kategori, dan rekomendasi awal lalu menyimpan breakdown-nya.</p>
+            <h3 class="text-subheading font-medium text-ink">Verifikasi & Hitung Skor</h3>
+            <p class="mt-1 text-body-sm text-muted">Pastikan keempat dokumen valid. Sistem akan menghitung skor, kategori, dan rekomendasi awal lalu menyimpan breakdown-nya.</p>
             @if ($application->hasAllValidDocuments())
               <form method="POST" action="{{ route('operator.applications.verify', $application) }}" class="mt-3">
                 @csrf
@@ -56,7 +56,7 @@
               </form>
             @else
               <button type="button" class="btn btn-primary mt-3" disabled>Verifikasi & Hitung Skor</button>
-              <p class="mt-2 text-xs font-medium text-warning">Keempat dokumen harus berstatus valid sebelum verifikasi.</p>
+              <p class="mt-2 text-caption font-medium text-warning">Keempat dokumen harus berstatus valid sebelum verifikasi.</p>
             @endif
           </div>
 
@@ -79,10 +79,10 @@
     @include('partials.decision-summary', ['application' => $application])
 
     <section class="card p-6">
-      <h2 class="text-base font-semibold text-ink">Data pengajuan</h2>
+      <h2 class="text-subheading font-medium text-ink">Data pengajuan</h2>
 
       @if ($application->status === \App\Enums\ApplicationStatus::Submitted)
-        <p class="mt-1 text-xs leading-relaxed text-muted">Operator bisa mengoreksi data saat pengajuan menunggu verifikasi. Perubahan akan dipakai saat skor dihitung.</p>
+        <p class="mt-1 text-body-sm text-muted">Operator bisa mengoreksi data saat pengajuan menunggu verifikasi. Perubahan akan dipakai saat skor dihitung.</p>
         <form method="POST" action="{{ route('operator.applications.update', $application) }}" class="mt-4 grid gap-4">
           @csrf
           @method('PATCH')
@@ -100,8 +100,8 @@
 
     <section class="card p-6" aria-labelledby="documents-heading">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="documents-heading" class="text-base font-semibold text-ink">Dokumen pendukung</h2>
-        <p class="text-xs text-muted">4 dokumen wajib · validasi tersedia saat menunggu verifikasi</p>
+        <h2 id="documents-heading" class="text-subheading font-medium text-ink">Dokumen pendukung</h2>
+        <p class="text-caption text-muted">4 dokumen wajib · validasi tersedia saat menunggu verifikasi</p>
       </div>
 
       <div class="mt-4 grid gap-4 lg:grid-cols-2">
@@ -110,8 +110,8 @@
           <div class="rounded-lg border border-line p-4">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h3 class="text-sm font-semibold text-ink">{{ $type->label() }}</h3>
-                <p class="mt-0.5 text-xs text-muted">{{ $type->description() }}</p>
+                <h3 class="text-subheading font-medium text-ink">{{ $type->label() }}</h3>
+                <p class="mt-0.5 text-body-sm text-muted">{{ $type->description() }}</p>
               </div>
               @if ($document)
                 @include('partials.document-status-badge', ['status' => $document->status])
@@ -119,12 +119,12 @@
             </div>
 
             @if ($document)
-              <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+              <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-caption">
                 <a href="{{ route('documents.show', $document) }}" class="font-medium text-accent underline underline-offset-2 hover:text-accent-strong">{{ $document->original_name }}</a>
                 <span class="text-muted">({{ number_format($document->size / 1024, 0, ',', '.') }} KB)</span>
               </p>
               @if ($document->notes)
-                <p class="mt-2 rounded-md bg-paper px-2.5 py-1.5 text-xs text-graphite"><span class="font-medium">Catatan:</span> {{ $document->notes }}</p>
+                <p class="mt-2 rounded-md bg-paper px-2.5 py-1.5 text-caption text-graphite"><span class="font-medium">Catatan:</span> {{ $document->notes }}</p>
               @endif
 
               @if ($application->status === \App\Enums\ApplicationStatus::Submitted)
@@ -146,7 +146,7 @@
                 </form>
               @endif
             @else
-              <p class="mt-3 text-xs text-muted">Dokumen belum diunggah.</p>
+              <p class="mt-3 text-caption text-muted">Dokumen belum diunggah.</p>
             @endif
           </div>
         @endforeach

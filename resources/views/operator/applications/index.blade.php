@@ -6,8 +6,8 @@
   <div class="grid gap-6">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight text-ink">Pengajuan Masuk</h1>
-        <p class="mt-1 text-sm text-muted">Total {{ $total }} pengajuan tercatat. Cari berdasarkan nama atau NISN, atau filter status.</p>
+        <h1 class="text-heading font-semibold text-ink">Pengajuan Masuk</h1>
+        <p class="mt-1 text-body text-muted">Total {{ $total }} pengajuan tercatat. Cari berdasarkan nama atau NISN, atau filter status.</p>
       </div>
       <a href="{{ route('operator.reports.export') }}" class="btn btn-ghost">Unduh Rekap CSV</a>
     </div>
@@ -37,13 +37,13 @@
 
       @if ($applications->isEmpty())
         <div class="p-8 text-center">
-          <h3 class="text-lg font-semibold text-ink">Tidak ada pengajuan yang cocok</h3>
-          <p class="mx-auto mt-1 max-w-md text-sm text-muted">Coba ubah kata kunci pencarian atau pilih status lain.</p>
+          <h3 class="text-heading-sm font-semibold text-ink">Tidak ada pengajuan yang cocok</h3>
+          <p class="mx-auto mt-1 max-w-md text-body-sm text-muted">Coba ubah kata kunci pencarian atau pilih status lain.</p>
           <a href="{{ route('operator.applications.index') }}" class="btn btn-ghost mt-4">Lihat semua pengajuan</a>
         </div>
       @else
         <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-line text-sm">
+          <table class="min-w-full divide-y divide-line text-body-sm">
             <thead class="bg-paper">
               <tr>
                 <th scope="col" class="table-th">Siswa</th>
@@ -59,7 +59,7 @@
                 <tr>
                   <td class="table-td">
                     <p class="font-medium text-ink">{{ $application->user->name }}</p>
-                    <p class="mt-0.5 text-xs tabular-nums text-muted">{{ $application->nisn }}</p>
+                    <p class="mt-0.5 text-caption tabular-nums text-muted">{{ $application->nisn }}</p>
                   </td>
                   <td class="table-td whitespace-nowrap">{{ $application->class_name }}</td>
                   <td class="table-td">
@@ -68,12 +68,12 @@
                   <td class="table-td tabular-nums">
                     @if ($application->assessment)
                       <span class="font-medium text-ink">{{ number_format($application->assessment->final_score, 2, ',', '.') }}</span>
-                      <span class="block text-xs text-muted">{{ $application->assessment->category->label() }}</span>
+                      <span class="block text-caption text-muted">{{ $application->assessment->category->label() }}</span>
                     @else
                       <span class="text-muted">—</span>
                     @endif
                   </td>
-                  <td class="table-td whitespace-nowrap text-xs text-muted">
+                  <td class="table-td whitespace-nowrap text-caption text-muted">
                     {{ $application->submitted_at?->translatedFormat('d M Y H:i') ?? '-' }}
                   </td>
                   <td class="table-td text-right">

@@ -14,8 +14,8 @@
     <header class="bg-paper">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6">
         <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="flex items-baseline gap-2 no-underline">
-          <span class="text-lg font-semibold tracking-tight text-ink">SiBantu</span>
-          <span class="hidden text-xs text-muted lg:inline">Bantuan biaya pendidikan</span>
+          <span class="text-subheading font-semibold text-ink">SiBantu</span>
+          <span class="hidden text-caption text-muted lg:inline">Bantuan biaya pendidikan</span>
         </a>
 
         @auth
@@ -36,7 +36,7 @@
           </nav>
 
           <div class="ms-auto flex items-center gap-2">
-            <span class="hidden max-w-[14rem] truncate rounded-full border border-line bg-white px-3 py-1 text-xs text-graphite md:inline-block">
+            <span class="hidden max-w-[14rem] truncate rounded-full border border-line bg-white px-3 py-1 text-caption text-graphite md:inline-block">
               {{ $role->label() }} · {{ auth()->user()->name }}
             </span>
             <form method="POST" action="{{ route('logout') }}" class="m-0">
@@ -54,7 +54,7 @@
     </main>
 
     <footer class="border-t border-line">
-      <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-caption text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>SiBantu · Aplikasi demo seleksi awal bantuan biaya pendidikan.</p>
         <p>Seluruh data dan dokumen bersifat sintetis.</p>
       </div>

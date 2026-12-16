@@ -6,8 +6,8 @@
   <div class="grid gap-6">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight text-ink">Dashboard Asesor</h1>
-        <p class="mt-1 text-sm text-muted">Tinjau skor dan rekomendasi awal, lalu putuskan siapa yang lanjut ke survei rumah.</p>
+        <h1 class="text-heading font-semibold text-ink">Dashboard Asesor</h1>
+        <p class="mt-1 text-body text-muted">Tinjau skor dan rekomendasi awal, lalu putuskan siapa yang lanjut ke survei rumah.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <a href="{{ route('assessor.applications.index') }}" class="btn btn-ghost">Lihat Semua Penilaian</a>
@@ -17,39 +17,39 @@
 
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <a href="{{ route('assessor.applications.index') }}" class="card p-5 text-graphite no-underline">
-        <p class="text-xs font-medium text-muted">Belum Diputuskan</p>
-        <p class="mt-1 text-3xl font-semibold tabular-nums text-ink">{{ $pendingCount }}</p>
-        <p class="mt-1 text-xs text-muted">Pengajuan terverifikasi menunggu keputusan</p>
+        <p class="text-caption font-medium text-muted">Belum Diputuskan</p>
+        <p class="mt-1 text-heading font-semibold tabular-nums text-ink">{{ $pendingCount }}</p>
+        <p class="mt-1 text-body-sm text-muted">Pengajuan terverifikasi menunggu keputusan</p>
       </a>
       <a href="{{ route('assessor.applications.index', ['tab' => 'decided']) }}" class="card p-5 text-graphite no-underline">
-        <p class="text-xs font-medium text-muted">Sudah Diputuskan</p>
-        <p class="mt-1 text-3xl font-semibold tabular-nums text-ink">{{ $decidedCount }}</p>
-        <p class="mt-1 text-xs text-muted">Total keputusan asesor tersimpan</p>
+        <p class="text-caption font-medium text-muted">Sudah Diputuskan</p>
+        <p class="mt-1 text-heading font-semibold tabular-nums text-ink">{{ $decidedCount }}</p>
+        <p class="mt-1 text-body-sm text-muted">Total keputusan asesor tersimpan</p>
       </a>
       <div class="card p-5">
-        <p class="text-xs font-medium text-muted">Direkomendasikan</p>
-        <p class="mt-1 text-3xl font-semibold tabular-nums text-success">{{ $recommendedCount }}</p>
-        <p class="mt-1 text-xs text-muted">Lanjut survei rumah</p>
+        <p class="text-caption font-medium text-muted">Direkomendasikan</p>
+        <p class="mt-1 text-heading font-semibold tabular-nums text-success">{{ $recommendedCount }}</p>
+        <p class="mt-1 text-body-sm text-muted">Lanjut survei rumah</p>
       </div>
       <div class="card p-5">
-        <p class="text-xs font-medium text-muted">Tidak Direkomendasikan</p>
-        <p class="mt-1 text-3xl font-semibold tabular-nums text-graphite">{{ $notRecommendedCount }}</p>
-        <p class="mt-1 text-xs text-muted">Tidak lanjut ke tahap berikutnya</p>
+        <p class="text-caption font-medium text-muted">Tidak Direkomendasikan</p>
+        <p class="mt-1 text-heading font-semibold tabular-nums text-graphite">{{ $notRecommendedCount }}</p>
+        <p class="mt-1 text-body-sm text-muted">Tidak lanjut ke tahap berikutnya</p>
       </div>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-3">
       <section class="card min-w-0 p-6 lg:col-span-2" aria-labelledby="top-pending-heading">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="top-pending-heading" class="text-base font-semibold text-ink">Skor tertinggi yang menunggu keputusan</h2>
-          <a href="{{ route('assessor.applications.index') }}" class="text-sm font-medium text-accent underline-offset-2 hover:underline">Buka daftar lengkap</a>
+          <h2 id="top-pending-heading" class="text-subheading font-medium text-ink">Skor tertinggi yang menunggu keputusan</h2>
+          <a href="{{ route('assessor.applications.index') }}" class="text-body-sm font-medium text-accent underline-offset-2 hover:underline">Buka daftar lengkap</a>
         </div>
 
         @if ($topPending->isEmpty())
-          <p class="mt-4 text-sm text-muted">Belum ada pengajuan terverifikasi yang menunggu keputusan.</p>
+          <p class="mt-4 text-body-sm text-muted">Belum ada pengajuan terverifikasi yang menunggu keputusan.</p>
         @else
           <div class="mt-4 overflow-x-auto rounded-lg border border-line">
-            <table class="min-w-full divide-y divide-line text-sm">
+            <table class="min-w-full divide-y divide-line text-body-sm">
               <thead class="bg-paper">
                 <tr>
                   <th scope="col" class="table-th">Peringkat</th>
@@ -72,7 +72,7 @@
                     <td class="table-td tabular-nums font-medium text-ink">{{ $loop->iteration }}</td>
                     <td class="table-td">
                       <p class="font-medium text-ink">{{ $application->user->name }}</p>
-                      <p class="mt-0.5 text-xs tabular-nums text-muted">{{ $application->nisn }} · {{ $application->class_name }}</p>
+                      <p class="mt-0.5 text-caption tabular-nums text-muted">{{ $application->nisn }} · {{ $application->class_name }}</p>
                     </td>
                     <td class="table-td tabular-nums font-semibold text-ink">{{ number_format($application->assessment->final_score, 2, ',', '.') }}</td>
                     <td class="table-td">
@@ -90,8 +90,8 @@
       </section>
 
       <aside class="card p-6">
-        <h2 class="text-base font-semibold text-ink">Panduan keputusan</h2>
-        <ul class="mt-3 grid gap-2.5 text-xs leading-relaxed text-muted">
+        <h2 class="text-subheading font-medium text-ink">Panduan keputusan</h2>
+        <ul class="mt-3 grid gap-2.5 text-body-sm text-muted">
           <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink"></span><span>Pengajuan diurutkan dari skor tertinggi. Jika skor sama, waktu kirim paling awal didahulukan.</span></li>
           <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink"></span><span>Skor pra-survei adalah rekomendasi awal, bukan keputusan akhir sekolah.</span></li>
           <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink"></span><span>Keputusan yang berbeda dari rekomendasi sistem wajib menyertakan alasan override.</span></li>

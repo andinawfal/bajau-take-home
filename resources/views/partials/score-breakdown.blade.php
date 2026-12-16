@@ -11,13 +11,13 @@
 <section class="card p-6" aria-labelledby="score-heading">
   <div class="flex flex-wrap items-start justify-between gap-4">
     <div>
-      <p id="score-heading" class="text-xs font-medium text-muted">Skor akhir pra-survei</p>
-      <p class="mt-1 text-4xl font-semibold tracking-tight text-ink">{{ number_format($assessment->final_score, 2, ',', '.') }}</p>
-      <p class="mt-1 text-xs text-muted">Skala 0–100, dibulatkan 2 desimal.</p>
+      <p id="score-heading" class="text-caption font-medium text-muted">Skor akhir pra-survei</p>
+      <p class="mt-1 text-score font-semibold text-ink">{{ number_format($assessment->final_score, 2, ',', '.') }}</p>
+      <p class="mt-1 text-caption text-muted">Skala 0–100, dibulatkan 2 desimal.</p>
     </div>
     <div class="flex flex-col items-start gap-2 sm:items-end">
       <span class="badge {{ $categoryTone }}">{{ $assessment->category->label() }}</span>
-      <span class="text-sm text-graphite">
+      <span class="text-body-sm text-graphite">
         Rekomendasi sistem:
         <strong class="font-semibold text-ink">{{ $assessment->system_recommendation->recommendationLabel() }}</strong>
       </span>
@@ -25,7 +25,7 @@
   </div>
 
   <div class="mt-5 overflow-x-auto rounded-lg border border-line">
-    <table class="min-w-full divide-y divide-line text-sm">
+    <table class="min-w-full divide-y divide-line text-body-sm">
       <thead class="bg-paper">
         <tr>
           <th scope="col" class="table-th">Kriteria</th>
@@ -56,7 +56,7 @@
     </table>
   </div>
 
-  <p class="mt-3 text-xs leading-relaxed text-muted">
+  <p class="mt-3 text-caption text-muted">
     Rumus: Σ (skor kriteria × bobot) ÷ 100. Bobot disimpan sebagai snapshot saat verifikasi, jadi perubahan bobot berikutnya tidak mengubah penilaian ini.
     @if ($assessment->calculated_at)
       Dihitung {{ $assessment->calculated_at->translatedFormat('d M Y H:i') }}@if ($assessment->calculator) oleh {{ $assessment->calculator->name }}@endif.

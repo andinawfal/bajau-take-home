@@ -6,8 +6,8 @@
   <div class="grid gap-6">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight text-ink">Pengajuan Bantuan</h1>
-        <p class="mt-1 text-sm text-muted">
+        <h1 class="text-heading font-semibold text-ink">Pengajuan Bantuan</h1>
+        <p class="mt-1 text-body text-muted">
           @if (! $application)
             Lengkapi data dan dokumen di bawah untuk mengajukan bantuan biaya pendidikan.
           @elseif ($application->isEditableByStudent())
@@ -17,7 +17,7 @@
           @endif
         </p>
       </div>
-      <a href="{{ route('student.dashboard') }}" class="text-sm font-medium text-accent underline-offset-2 hover:underline">← Kembali ke dashboard</a>
+      <a href="{{ route('student.dashboard') }}" class="text-body-sm font-medium text-accent underline-offset-2 hover:underline">← Kembali ke dashboard</a>
     </div>
 
     @if (! $application)
@@ -26,8 +26,8 @@
 
         <section class="card p-6">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 class="text-base font-semibold text-ink">Data siswa dan keluarga</h2>
-            <p class="text-xs text-muted">Nama akun: <span class="font-medium text-graphite">{{ auth()->user()->name }}</span></p>
+            <h2 class="text-subheading font-medium text-ink">Data siswa dan keluarga</h2>
+            <p class="text-caption text-muted">Nama akun: <span class="font-medium text-graphite">{{ auth()->user()->name }}</span></p>
           </div>
           <div class="mt-4">
             @include('partials.application-fields')
@@ -35,8 +35,8 @@
         </section>
 
         <section class="card p-6">
-          <h2 class="text-base font-semibold text-ink">Dokumen pendukung</h2>
-          <p class="mt-1 text-xs leading-relaxed text-muted">Keempat dokumen wajib diunggah. Operator sekolah akan memeriksa status valid atau tidak valid tiap dokumen.</p>
+          <h2 class="text-subheading font-medium text-ink">Dokumen pendukung</h2>
+          <p class="mt-1 text-body-sm text-muted">Keempat dokumen wajib diunggah. Operator sekolah akan memeriksa status valid atau tidak valid tiap dokumen.</p>
           <div class="mt-4">
             @include('student.partials.documents', ['documents' => collect(), 'required' => true])
           </div>
@@ -59,15 +59,15 @@
 
         <section class="card p-6">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 class="text-base font-semibold text-ink">Langkah 1: Perbaiki data dan dokumen</h2>
-            <p class="text-xs text-muted">Nama akun: <span class="font-medium text-graphite">{{ auth()->user()->name }}</span></p>
+            <h2 class="text-subheading font-medium text-ink">Langkah 1: Perbaiki data dan dokumen</h2>
+            <p class="text-caption text-muted">Nama akun: <span class="font-medium text-graphite">{{ auth()->user()->name }}</span></p>
           </div>
           <div class="mt-4">
             @include('partials.application-fields', ['application' => $application])
           </div>
 
-          <h3 class="mt-6 text-sm font-semibold text-ink">Dokumen pendukung</h3>
-          <p class="mt-1 text-xs leading-relaxed text-muted">Ganti hanya dokumen yang perlu diperbaiki. Dokumen yang sudah valid tidak wajib diganti.</p>
+          <h3 class="mt-6 text-subheading font-medium text-ink">Dokumen pendukung</h3>
+          <p class="mt-1 text-body-sm text-muted">Ganti hanya dokumen yang perlu diperbaiki. Dokumen yang sudah valid tidak wajib diganti.</p>
           <div class="mt-4">
             @include('student.partials.documents', ['documents' => $documents, 'required' => false])
           </div>
@@ -79,8 +79,8 @@
       </form>
 
       <section class="card p-6">
-        <h2 class="text-base font-semibold text-ink">Langkah 2: Kirim ulang pengajuan</h2>
-        <p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
+        <h2 class="text-subheading font-medium text-ink">Langkah 2: Kirim ulang pengajuan</h2>
+        <p class="mt-1 max-w-2xl text-body text-muted">
           Setelah perubahan tersimpan, klik tombol di bawah agar pengajuan kembali diperiksa operator. Pastikan data dan dokumen sudah benar karena pengajuan tidak bisa diubah lagi selama menunggu verifikasi.
         </p>
         <form method="POST" action="{{ route('student.application.submit') }}" class="mt-4">
@@ -94,12 +94,12 @@
       <section class="card p-6">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p class="text-xs font-medium text-muted">Status pengajuan</p>
+            <p class="text-caption font-medium text-muted">Status pengajuan</p>
             <div class="mt-2">
               @include('partials.status-badge', ['status' => $status])
             </div>
           </div>
-          <div class="text-right text-xs text-muted">
+          <div class="text-right text-caption text-muted">
             <p>Dikirim: <span class="font-medium text-graphite">{{ $application->submitted_at?->translatedFormat('d M Y H:i') ?? '-' }}</span></p>
             @if ($application->verified_at)
               <p class="mt-1">Diverifikasi: <span class="font-medium text-graphite">{{ $application->verified_at->translatedFormat('d M Y H:i') }}</span></p>
@@ -107,7 +107,7 @@
           </div>
         </div>
 
-        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+        <p class="mt-4 max-w-2xl text-body text-muted">
           @switch($status)
             @case(\App\Enums\ApplicationStatus::Submitted)
               Pengajuan sedang menunggu pemeriksaan operator sekolah. Data dan dokumen belum bisa diubah selama proses verifikasi.
@@ -128,29 +128,29 @@
       </section>
 
       <section class="card p-6">
-        <h2 class="text-base font-semibold text-ink">Data yang diajukan</h2>
+        <h2 class="text-subheading font-medium text-ink">Data yang diajukan</h2>
         <div class="mt-4">
           @include('partials.student-data', ['application' => $application])
         </div>
       </section>
 
       <section class="card p-6">
-        <h2 class="text-base font-semibold text-ink">Dokumen pendukung</h2>
+        <h2 class="text-subheading font-medium text-ink">Dokumen pendukung</h2>
         <div class="mt-4 grid gap-3 sm:grid-cols-2">
           @foreach (\App\Enums\DocumentType::cases() as $type)
             @php($document = $documents[$type->value] ?? null)
             <div class="rounded-lg border border-line p-4">
-              <p class="text-xs font-medium text-graphite">{{ $type->label() }}</p>
+              <p class="text-caption font-medium text-graphite">{{ $type->label() }}</p>
               @if ($document)
                 <div class="mt-2 flex flex-wrap items-center gap-2">
                   @include('partials.document-status-badge', ['status' => $document->status])
-                  <a href="{{ route('documents.show', $document) }}" class="text-xs font-medium text-accent underline underline-offset-2 hover:text-accent-strong">{{ $document->original_name }}</a>
+                  <a href="{{ route('documents.show', $document) }}" class="text-caption font-medium text-accent underline underline-offset-2 hover:text-accent-strong">{{ $document->original_name }}</a>
                 </div>
                 @if ($document->notes)
-                  <p class="mt-2 rounded-md bg-paper px-2.5 py-1.5 text-xs text-graphite"><span class="font-medium">Catatan operator:</span> {{ $document->notes }}</p>
+                  <p class="mt-2 rounded-md bg-paper px-2.5 py-1.5 text-caption text-graphite"><span class="font-medium">Catatan operator:</span> {{ $document->notes }}</p>
                 @endif
               @else
-                <p class="mt-2 text-xs text-muted">Dokumen belum diunggah.</p>
+                <p class="mt-2 text-caption text-muted">Dokumen belum diunggah.</p>
               @endif
             </div>
           @endforeach

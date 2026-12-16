@@ -18,8 +18,8 @@
 
   <div class="grid gap-6">
     <div>
-      <h1 class="text-2xl font-semibold tracking-tight text-ink">Kriteria Penilaian</h1>
-      <p class="mt-1 max-w-3xl text-sm leading-relaxed text-muted">
+      <h1 class="text-heading font-semibold text-ink">Kriteria Penilaian</h1>
+      <p class="mt-1 max-w-3xl text-body text-muted">
         Atur bobot dan kriteria yang aktif untuk penilaian awal. Total bobot kriteria aktif wajib tepat {{ $requiredTotal }}. Perubahan bobot hanya berlaku untuk verifikasi berikutnya; penilaian lama tetap memakai snapshot bobot saat dihitung.
       </p>
     </div>
@@ -55,9 +55,9 @@
               class="criterion-active mt-1 h-4 w-4 rounded border-line text-ink"
             >
             <div>
-              <label for="active-{{ $criterion->id }}" class="text-sm font-semibold text-ink">{{ $criterion->name }}</label>
-              <p class="mt-1 text-xs leading-relaxed text-muted">{{ $criterion->description ?: ($definition['description'] ?? '') }}</p>
-              <p class="mt-2 text-xs leading-relaxed text-graphite"><span class="font-medium">Rubrik:</span> {{ implode('; ', $rubricParts) }}</p>
+              <label for="active-{{ $criterion->id }}" class="text-body font-semibold text-ink">{{ $criterion->name }}</label>
+              <p class="mt-1 text-body-sm text-muted">{{ $criterion->description ?: ($definition['description'] ?? '') }}</p>
+              <p class="mt-2 text-caption text-graphite"><span class="font-medium">Rubrik:</span> {{ implode('; ', $rubricParts) }}</p>
             </div>
             <div>
               <label for="weight-{{ $criterion->id }}" class="label">Bobot (%)</label>
@@ -78,9 +78,9 @@
       @endforeach
 
       <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-4 shadow-card">
-        <p class="text-sm text-graphite">
+        <p class="text-body-sm text-graphite">
           Total bobot kriteria aktif:
-          <strong id="weight-total" class="text-base tabular-nums" style="color: {{ $initialTotal === $requiredTotal ? '#166534' : '#991b1b' }}">{{ $initialTotal }}</strong>
+          <strong id="weight-total" class="text-body tabular-nums" style="color: {{ $initialTotal === $requiredTotal ? '#166534' : '#991b1b' }}">{{ $initialTotal }}</strong>
           <span class="text-muted">/ {{ $requiredTotal }}</span>
         </p>
         <div class="flex flex-wrap gap-2">

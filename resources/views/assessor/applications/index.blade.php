@@ -6,8 +6,8 @@
   <div class="grid gap-6">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight text-ink">Penilaian Pengajuan</h1>
-        <p class="mt-1 text-sm text-muted">Pengajuan terverifikasi diurutkan dari skor tertinggi. Skor sama diurutkan dari waktu kirim paling awal.</p>
+        <h1 class="text-heading font-semibold text-ink">Penilaian Pengajuan</h1>
+        <p class="mt-1 text-body text-muted">Pengajuan terverifikasi diurutkan dari skor tertinggi. Skor sama diurutkan dari waktu kirim paling awal.</p>
       </div>
       <a href="{{ route('assessor.reports.export') }}" class="btn btn-ghost">Unduh Rekap CSV</a>
     </div>
@@ -26,8 +26,8 @@
 
       @if ($applications->isEmpty())
         <div class="p-8 text-center">
-          <h3 class="text-lg font-semibold text-ink">{{ $tab === 'pending' ? 'Tidak ada pengajuan yang menunggu' : 'Belum ada keputusan asesor' }}</h3>
-          <p class="mx-auto mt-1 max-w-md text-sm text-muted">
+          <h3 class="text-heading-sm font-semibold text-ink">{{ $tab === 'pending' ? 'Tidak ada pengajuan yang menunggu' : 'Belum ada keputusan asesor' }}</h3>
+          <p class="mx-auto mt-1 max-w-md text-body-sm text-muted">
             {{ $tab === 'pending' ? 'Semua pengajuan terverifikasi sudah diputuskan atau belum ada yang diverifikasi operator.' : 'Keputusan asesor yang sudah disimpan akan muncul di sini.' }}
           </p>
           @if ($tab === 'pending' && $decidedCount > 0)
@@ -36,7 +36,7 @@
         </div>
       @else
         <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-line text-sm">
+          <table class="min-w-full divide-y divide-line text-body-sm">
             <thead class="bg-paper">
               @if ($tab === 'pending')
                 <tr>
@@ -72,18 +72,18 @@
                   <td class="table-td tabular-nums text-muted">{{ $applications->firstItem() + $loop->index }}</td>
                   <td class="table-td">
                     <p class="font-medium text-ink">{{ $application->user->name }}</p>
-                    <p class="mt-0.5 text-xs tabular-nums text-muted">{{ $application->nisn }} · {{ $application->class_name }}</p>
+                    <p class="mt-0.5 text-caption tabular-nums text-muted">{{ $application->nisn }} · {{ $application->class_name }}</p>
                   </td>
                   <td class="table-td">
                     <p class="font-semibold tabular-nums text-ink">{{ number_format($application->assessment->final_score, 2, ',', '.') }}</p>
-                    <p class="mt-0.5 text-xs text-muted">{{ $application->assessment->category->label() }}</p>
+                    <p class="mt-0.5 text-caption text-muted">{{ $application->assessment->category->label() }}</p>
                   </td>
 
                   @if ($tab === 'pending')
                     <td class="table-td">
                       <span class="badge {{ $categoryTone }}">{{ $application->assessment->system_recommendation->recommendationLabel() }}</span>
                     </td>
-                    <td class="table-td whitespace-nowrap text-xs text-muted">
+                    <td class="table-td whitespace-nowrap text-caption text-muted">
                       {{ $application->submitted_at?->translatedFormat('d M Y H:i') ?? '-' }}
                     </td>
                   @else
@@ -97,7 +97,7 @@
                         <span class="badge badge-neutral">Sesuai</span>
                       @endif
                     </td>
-                    <td class="table-td whitespace-nowrap text-xs text-muted">
+                    <td class="table-td whitespace-nowrap text-caption text-muted">
                       {{ $application->decision?->decided_at?->translatedFormat('d M Y H:i') ?? '-' }}
                     </td>
                   @endif
