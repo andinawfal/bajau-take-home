@@ -45,7 +45,8 @@
 
   <div>
     <label for="monthly_income" class="label">Penghasilan orang tua / wali per bulan (Rp) <span class="text-danger" aria-hidden="true">*</span></label>
-    <input id="monthly_income" name="monthly_income" type="number" min="0" max="100000000" step="1" inputmode="numeric" value="{{ old('monthly_income', $application?->monthly_income) }}" placeholder="Contoh: 1500000" required class="input">
+    @php($monthlyIncomeDigits = preg_replace('/\D+/', '', (string) old('monthly_income', $application?->monthly_income ?? '')))
+    <input id="monthly_income" name="monthly_income" type="text" inputmode="numeric" autocomplete="off" value="{{ $monthlyIncomeDigits !== '' ? number_format((int) $monthlyIncomeDigits) : '' }}" placeholder="Contoh: 1,500,000" required class="input" data-thousands-input>
     @error('monthly_income')<span class="field-error">{{ $message }}</span>@enderror
   </div>
 
@@ -70,12 +71,14 @@
   <div>
     <label for="distance_km" class="label">Jarak rumah ke sekolah (km) <span class="text-danger" aria-hidden="true">*</span></label>
     <input id="distance_km" name="distance_km" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="{{ old('distance_km', $application?->distance_km) }}" placeholder="Contoh: 4.5" required class="input">
+    <span class="hint">Gunakan titik (.) untuk desimal, contoh: 4.5.</span>
     @error('distance_km')<span class="field-error">{{ $message }}</span>@enderror
   </div>
 
   <div>
     <label for="report_average" class="label">Rata-rata rapor semester terakhir <span class="text-danger" aria-hidden="true">*</span></label>
     <input id="report_average" name="report_average" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="{{ old('report_average', $application?->report_average) }}" placeholder="Contoh: 84.5" required class="input">
+    <span class="hint">Gunakan titik (.) untuk desimal, contoh: 84.5.</span>
     @error('report_average')<span class="field-error">{{ $message }}</span>@enderror
   </div>
 </div>
