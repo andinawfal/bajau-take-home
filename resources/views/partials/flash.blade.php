@@ -1,0 +1,18 @@
+@if (session('success'))
+  <div class="alert alert-success" role="status">{{ session('success') }}</div>
+@endif
+
+@if (session('error'))
+  <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
+@endif
+
+@if ($errors->any())
+  <div class="alert alert-danger" role="alert">
+    <p class="font-semibold">Periksa kembali isian berikut:</p>
+    <ul class="mt-1 list-disc space-y-0.5 pl-5 marker:text-danger">
+      @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+      @endforeach
+    </ul>
+  </div>
+@endif
