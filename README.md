@@ -53,7 +53,7 @@ Logika skor tidak tercampur dengan HTTP atau database. `ScoringService` menerima
 |---|---|
 | Laravel 12 + Blade + SQLite | Stack ringan, mudah dijalankan lokal tanpa server database terpisah, cocok untuk take home yang mengutamakan kualitas solusi dan kesederhanaan. |
 | Tailwind CSS 4 + Vite | Utilitas lokal untuk membangun tampilan responsif tanpa memuat CDN atau resource eksternal saat aplikasi berjalan. |
-| Tema terang bergaya Cal.com | Fokus pada keterbacaan data, tabel, form, dan badge status. Inter dipakai jika tersedia lokal, dengan fallback system-ui. Tidak ada webfont eksternal. |
+| Tema terang bergaya Cal.com | Fokus pada keterbacaan data, tabel, form, dan badge status. Font Inter weight 400/500/600 dibundel lokal di `public/fonts`, dengan fallback system-ui. Tidak ada webfont eksternal. |
 | Satu tabel `users` dengan kolom `role` | Autentikasi dan otorisasi cukup memakai role `student`, `operator`, `assessor`. Data khusus siswa ada di tabel `applications`, bukan di akun. Schema mendukung banyak operator dan banyak asesor; seeder demo hanya membuat satu akun masing-masing. |
 | Satu siswa satu pengajuan | `applications.user_id` unik. Sesuai asumsi satu sekolah, satu program aktif, dan satu periode pengajuan. |
 | NISN unik 10 digit | Mencegah data ganda dan memudahkan pencarian. NISN dan SKTM dipertahankan sebagai istilah resmi Indonesia. |
