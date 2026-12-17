@@ -379,30 +379,30 @@
     .nav-link {
         display: inline-flex;
         align-items: center;
-        padding: 6px 12px;
-        border-radius: 9999px;
+        padding: 6px 8px;
+        border-bottom: 2px solid transparent;
         color: var(--color-graphite);
         font-size: 0.875rem;
         font-weight: 500;
         line-height: 1.5;
         letter-spacing: -0.2px;
         text-decoration: none;
-        transition: background-color 150ms ease, color 150ms ease;
+        transition: border-color 150ms ease, color 150ms ease;
     }
 
     .nav-link:hover {
-        background: #ffffff;
+        border-bottom-color: var(--color-line);
         color: var(--color-ink);
     }
 
     .nav-link-active {
-        background: var(--color-ink);
-        color: #ffffff;
+        border-bottom-color: var(--color-ink);
+        color: var(--color-ink);
     }
 
     .nav-link-active:hover {
-        background: var(--color-ink);
-        color: #ffffff;
+        border-bottom-color: var(--color-ink);
+        color: var(--color-ink);
     }
 
     .table-th {
