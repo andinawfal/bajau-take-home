@@ -213,7 +213,7 @@ Test yang tersedia:
 - **Feature `ReportingAndProtectionTest`:** unduhan dokumen hanya untuk pemilik/operator/asesor yang berhak, bobot kriteria wajib total 100, snapshot penilaian lama tidak berubah setelah bobot diubah, ekspor CSV dengan BOM dan sanitasi formula, pembatasan akses ekspor, penggantian dokumen saat revisi menghapus berkas lama, dan siswa tidak bisa melihat skor atau halaman asesor.
 - **Feature `DemoDataSeederTest`:** jumlah dan komposisi data seeder, 240 dokumen dummy tersimpan, 37 skor konsisten dengan `ScoringService`, 15 keputusan dengan 2 override, serta akun demo dan password bcrypt.
 
-Total test saat ini: 33 test dengan 1.946 assertion. QA browser juga sudah dijalankan manual di Microsoft Edge untuk alur siswa, operator, dan asesor pada desktop 1440px dan mobile 375px, termasuk unggah dokumen nyata, validasi, verifikasi, keputusan, ekspor CSV, dan nol error console. Tidak ada test browser otomatis di dalam repo.
+Total test saat ini: 33 test dengan 1.946 assertion. QA browser juga sudah dijalankan manual di Microsoft Edge dan Google Chrome untuk alur siswa, operator, dan asesor pada desktop 1440px dan mobile 375px, termasuk unggah dokumen nyata, validasi, verifikasi, keputusan, ekspor CSV, dan nol error console. Tidak ada test browser otomatis di dalam repo.
 
 ## 9. Struktur Folder dan Komponen
 
@@ -269,6 +269,7 @@ Catatan arsitektur:
 - `ApplicationReportService` menyusun CSV dari data tersimpan, menambahkan BOM UTF-8, dan menetralkan sel yang diawali `=`, `+`, `-`, atau `@`.
 - Policy `ApplicationPolicy` dan `DocumentPolicy` mengatur akses siswa hanya ke data dan dokumen miliknya, operator ke semua pengajuan, dan asesor hanya ke pengajuan yang sudah terverifikasi atau diputuskan.
 - Tampilan memakai komponen Blade dan kelas Tailwind lokal di `resources/css/app.css`. Token warna utama: latar `#f4f4f4`, kartu putih radius 12px, teks utama `#101010`, teks sekunder `#4b5563`, border `#e5e7eb`, dan aksen biru untuk fokus/tautan. Tidak ada permintaan jaringan eksternal saat aplikasi dijalankan.
+- Di mobile 375px tabel daftar/dashboard berubah menjadi kartu dan breakdown skor ditumpuk tanpa scroll horizontal; di desktop 1440px tabel tetap tampil. Navbar menempatkan menu di kiri badge akun dengan jarak lega, menu aktif ditandai garis bawah sederhana, dan tombol Keluar muncul di bawah badge saat hover/fokus di desktop serta selalu terlihat di mobile.
 
 ## 10. Keterbatasan dan Potensi Pengembangan
 
@@ -279,8 +280,10 @@ Keterbatasan saat ini:
 - Dokumen hanya divalidasi manual oleh operator. Tidak ada verifikasi eksternal, tanda tangan digital, atau OCR.
 - Tidak ada notifikasi email, WhatsApp, atau push. Perubahan status dilihat saat pengguna membuka aplikasi.
 - Tidak ada import otomatis dari spreadsheet lama atau integrasi Job Scout.
-- Tidak ada deployment publik, antrean background, atau hardening produksi. Akun demo memakai password yang sama untuk lokal.
+- Belum ada deployment publik atau URL demo online; aplikasi dijalankan lokal dengan SQLite dan `php artisan serve`. Akun demo memakai password yang sama untuk lokal, dan belum ada antrean background atau hardening produksi.
+- Route detail pengajuan dan dokumen masih memakai ID angka auto-increment (tanpa UUID); akses tetap dibatasi policy role dan kepemilikan data.
 - Tidak ada automated browser test di repo. Verifikasi browser dilakukan manual; test otomatis berupa unit dan feature test PHPUnit.
+- Verifikasi browser sejauh ini baru di Chrome/Edge pada desktop 1440px dan mobile 375px (termasuk Playwright headless). Firefox, Safari, zoom 200%, screen reader nyata, dan perangkat HP fisik belum diuji.
 - SQLite hanya cocok untuk demo lokal dan trafik rendah. Untuk produksi multi-pengguna, database bisa diganti ke MySQL/PostgreSQL melalui konfigurasi Laravel.
 
 Potensi pengembangan:
