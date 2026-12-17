@@ -20,7 +20,7 @@
 
         @auth
           @php($role = auth()->user()->role)
-          <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-1">
+          <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-1 md:ms-auto md:me-10">
             @if ($role === \App\Enums\UserRole::Student)
               <a href="{{ route('student.dashboard') }}" class="nav-link {{ request()->routeIs('student.dashboard') ? 'nav-link-active' : '' }}">Dashboard</a>
               <a href="{{ route('student.application.show') }}" class="nav-link {{ request()->routeIs('student.application.*') ? 'nav-link-active' : '' }}">Pengajuan</a>
@@ -35,7 +35,7 @@
             @endif
           </nav>
 
-          <div class="group relative ms-auto flex items-center">
+          <div class="group relative ms-auto flex items-center md:ms-0">
             <span class="hidden max-w-[14rem] truncate rounded-full border border-line bg-white px-3 py-1 text-caption text-graphite md:inline-block">
               {{ $role->label() }} · {{ auth()->user()->name }}
             </span>
