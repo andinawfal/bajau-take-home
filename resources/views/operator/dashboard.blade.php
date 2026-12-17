@@ -38,7 +38,7 @@
         @if ($recentApplications->isEmpty())
           <p class="mt-4 text-body-sm text-muted">Belum ada pengajuan yang masuk.</p>
         @else
-          <div class="mt-4 overflow-x-auto rounded-lg border border-line">
+          <div class="mt-4 hidden overflow-x-auto rounded-lg border border-line sm:block">
             <table class="min-w-full divide-y divide-line text-body-sm">
               <thead class="bg-paper">
                 <tr>
@@ -68,6 +68,25 @@
                 @endforeach
               </tbody>
             </table>
+          </div>
+
+          <div class="mt-4 grid gap-3 sm:hidden">
+            @foreach ($recentApplications as $application)
+              <article class="rounded-lg border border-line bg-white p-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="font-medium text-ink">{{ $application->user->name }}</p>
+                    <p class="mt-0.5 text-caption tabular-nums text-muted">{{ $application->nisn }} · {{ $application->class_name }}</p>
+                  </div>
+                  @include('partials.status-badge', ['status' => $application->status])
+                </div>
+                <div class="mt-3 border-t border-line pt-3">
+                  <p class="text-caption text-muted">Dikirim</p>
+                  <p class="mt-0.5 text-caption tabular-nums text-muted">{{ $application->submitted_at?->translatedFormat('d M Y H:i') ?? '-' }}</p>
+                </div>
+                <a href="{{ route('operator.applications.show', $application) }}" class="btn btn-ghost btn-sm btn-block mt-3">Buka</a>
+              </article>
+            @endforeach
           </div>
         @endif
       </section>

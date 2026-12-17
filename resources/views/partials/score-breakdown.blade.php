@@ -8,14 +8,14 @@
   $totalWeight = $assessment->breakdown['total_weight'] ?? 100;
 @endphp
 
-<section class="card p-6" aria-labelledby="score-heading">
+<section class="card min-w-0 p-6" aria-labelledby="score-heading">
   <div class="flex flex-wrap items-start justify-between gap-4">
-    <div>
+    <div class="min-w-0">
       <p id="score-heading" class="text-caption font-medium text-muted">Skor akhir pra-survei</p>
       <p class="mt-1 text-score font-semibold text-ink">{{ number_format($assessment->final_score, 2, ',', '.') }}</p>
       <p class="mt-1 text-caption text-muted">Skala 0–100, dibulatkan 2 desimal.</p>
     </div>
-    <div class="flex flex-col items-start gap-2 sm:items-end">
+    <div class="flex min-w-0 flex-col items-start gap-2 sm:items-end">
       <span class="badge {{ $categoryTone }}">{{ $assessment->category->label() }}</span>
       <span class="text-body-sm text-graphite">
         Rekomendasi sistem:
@@ -24,7 +24,7 @@
     </div>
   </div>
 
-  <div class="mt-5 overflow-x-auto rounded-lg border border-line">
+  <div class="mt-5 hidden overflow-x-auto rounded-lg border border-line sm:block">
     <table class="min-w-full divide-y divide-line text-body-sm">
       <thead class="bg-paper">
         <tr>
@@ -54,6 +54,41 @@
         </tr>
       </tfoot>
     </table>
+  </div>
+
+  <div class="mt-5 grid gap-3 sm:hidden">
+    @foreach ($criteriaBreakdown as $item)
+      <article class="rounded-lg border border-line bg-white p-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-medium text-ink">{{ $item['name'] }}</p>
+            <p class="mt-1 text-body-sm text-muted">{{ $item['score_label'] }}</p>
+          </div>
+          <div class="shrink-0 text-right">
+            <p class="text-caption text-muted">Kontribusi</p>
+            <p class="mt-0.5 text-subheading font-semibold tabular-nums text-ink">{{ number_format((float) $item['contribution'], 2, ',', '.') }}</p>
+          </div>
+        </div>
+        <dl class="mt-3 flex flex-wrap gap-x-6 gap-y-1 border-t border-line pt-3 text-body-sm">
+          <div class="flex gap-1.5">
+            <dt class="text-muted">Skor</dt>
+            <dd class="font-medium tabular-nums text-graphite">{{ number_format((float) $item['score'], 0, ',', '.') }}</dd>
+          </div>
+          <div class="flex gap-1.5">
+            <dt class="text-muted">Bobot</dt>
+            <dd class="font-medium tabular-nums text-graphite">{{ $item['weight'] }}%</dd>
+          </div>
+        </dl>
+      </article>
+    @endforeach
+
+    <div class="flex items-center justify-between gap-3 rounded-lg border border-line bg-paper px-4 py-3 text-body-sm">
+      <div>
+        <p class="font-semibold text-ink">Total</p>
+        <p class="text-caption text-muted">Bobot {{ $totalWeight }}%</p>
+      </div>
+      <p class="text-subheading font-semibold tabular-nums text-ink">{{ number_format($assessment->final_score, 2, ',', '.') }}</p>
+    </div>
   </div>
 
   <p class="mt-3 text-caption text-muted">

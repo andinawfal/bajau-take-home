@@ -42,7 +42,7 @@
           <a href="{{ route('operator.applications.index') }}" class="btn btn-ghost mt-4">Lihat semua pengajuan</a>
         </div>
       @else
-        <div class="overflow-x-auto">
+        <div class="hidden overflow-x-auto sm:block">
           <table class="min-w-full divide-y divide-line text-body-sm">
             <thead class="bg-paper">
               <tr>
@@ -83,6 +83,42 @@
               @endforeach
             </tbody>
           </table>
+        </div>
+
+        <div class="grid gap-3 p-4 sm:hidden">
+          @foreach ($applications as $application)
+            <article class="rounded-lg border border-line bg-white p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-medium text-ink">{{ $application->user->name }}</p>
+                  <p class="mt-0.5 text-caption tabular-nums text-muted">{{ $application->nisn }}</p>
+                </div>
+                @include('partials.status-badge', ['status' => $application->status])
+              </div>
+              <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line pt-3 text-body-sm">
+                <div>
+                  <dt class="text-caption text-muted">Kelas</dt>
+                  <dd class="mt-0.5 font-medium text-graphite">{{ $application->class_name }}</dd>
+                </div>
+                <div>
+                  <dt class="text-caption text-muted">Skor</dt>
+                  <dd class="mt-0.5 tabular-nums">
+                    @if ($application->assessment)
+                      <span class="font-medium text-ink">{{ number_format($application->assessment->final_score, 2, ',', '.') }}</span>
+                      <span class="block text-caption text-muted">{{ $application->assessment->category->label() }}</span>
+                    @else
+                      <span class="text-muted">—</span>
+                    @endif
+                  </dd>
+                </div>
+                <div class="col-span-2">
+                  <dt class="text-caption text-muted">Dikirim</dt>
+                  <dd class="mt-0.5 text-caption tabular-nums text-muted">{{ $application->submitted_at?->translatedFormat('d M Y H:i') ?? '-' }}</dd>
+                </div>
+              </dl>
+              <a href="{{ route('operator.applications.show', $application) }}" class="btn btn-ghost btn-sm btn-block mt-3">Lihat Detail</a>
+            </article>
+          @endforeach
         </div>
 
         <div class="border-t border-line px-4 pb-4 sm:px-6">
