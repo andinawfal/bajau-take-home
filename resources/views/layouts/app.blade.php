@@ -35,11 +35,11 @@
             @endif
           </nav>
 
-          <div class="group ms-auto flex items-center gap-2">
+          <div class="group relative ms-auto flex items-center">
             <span class="hidden max-w-[14rem] truncate rounded-full border border-line bg-white px-3 py-1 text-caption text-graphite md:inline-block">
               {{ $role->label() }} · {{ auth()->user()->name }}
             </span>
-            <form method="POST" action="{{ route('logout') }}" class="m-0 md:pointer-events-none md:opacity-0 md:transition-opacity md:duration-150 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100">
+            <form method="POST" action="{{ route('logout') }}" class="m-0 md:absolute md:end-0 md:top-full md:z-30 md:flex md:w-full md:justify-end md:pt-2 md:pointer-events-none md:opacity-0 md:transition-opacity md:duration-150 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100">
               @csrf
               <button type="submit" class="btn btn-ghost btn-sm">Keluar</button>
             </form>
