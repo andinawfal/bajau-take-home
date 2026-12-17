@@ -178,10 +178,10 @@ npm install
 npm run build
 
 php artisan migrate:fresh --seed
-php artisan serve --host=127.0.0.1 --port=8001
+php artisan serve
 ```
 
-Buka `http://127.0.0.1:8001` lalu login memakai akun demo di atas. `.env.example` memakai `APP_URL=http://localhost:8001`; jika menjalankan di port lain, sesuaikan `APP_URL` agar URL aset dan redirect konsisten. `public/build` tidak ikut di-commit, jadi `npm run build` wajib dijalankan sekali setelah clone atau setelah mengubah CSS/JS.
+Buka `http://127.0.0.1:8000` lalu login memakai akun demo di atas. `.env.example` memakai `APP_URL=http://localhost:8000` (default Laravel). Kalau mau memakai port lain, misalnya karena port 8000 sudah terpakai, jalankan `php artisan serve --port=8001` lalu sesuaikan `APP_URL` (contoh `http://localhost:8001`) agar URL aset dan redirect konsisten. `public/build` tidak ikut di-commit, jadi `npm run build` wajib dijalankan sekali setelah clone atau setelah mengubah CSS/JS.
 
 Untuk mereset data demo dan dokumen dummy, jalankan lagi:
 
