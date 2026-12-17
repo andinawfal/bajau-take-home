@@ -35,7 +35,7 @@
           @endif
         </div>
       @else
-        <div class="overflow-x-auto">
+        <div class="hidden overflow-x-auto sm:block">
           <table class="min-w-full divide-y divide-line text-body-sm">
             <thead class="bg-paper">
               @if ($tab === 'pending')
@@ -111,6 +111,73 @@
               @endforeach
             </tbody>
           </table>
+        </div>
+
+        <div class="grid gap-3 p-4 sm:hidden">
+          @foreach ($applications as $application)
+            @php
+              $categoryTone = match ($application->assessment->category) {
+                  \App\Enums\RecommendationCategory::Priority => 'badge-success',
+                  \App\Enums\RecommendationCategory::Considered => 'badge-info',
+                  \App\Enums\RecommendationCategory::NotEligible => 'badge-soft',
+              };
+            @endphp
+            <article class="rounded-lg border border-line bg-white p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex min-w-0 items-start gap-2">
+                  <span class="mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-ink px-1.5 text-caption font-medium tabular-nums text-white">{{ $applications->firstItem() + $loop->index }}</span>
+                  <div class="min-w-0">
+                    <p class="font-medium text-ink">{{ $application->user->name }}</p>
+                    <p class="mt-0.5 text-caption tabular-nums text-muted">{{ $application->nisn }} · {{ $application->class_name }}</p>
+                  </div>
+                </div>
+                @if ($tab === 'decided')
+                  <div class="flex shrink-0 flex-col items-end gap-1">
+                    <span class="text-caption text-muted">Override</span>
+                    @if ($application->decision?->is_override)
+                      <span class="badge badge-warning">Override</span>
+                    @else
+                      <span class="badge badge-neutral">Sesuai</span>
+                    @endif
+                  </div>
+                @endif
+              </div>
+              <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line pt-3">
+                <div>
+                  <dt class="text-caption text-muted">Skor</dt>
+                  <dd class="mt-0.5">
+                    <span class="font-semibold tabular-nums text-ink">{{ number_format($application->assessment->final_score, 2, ',', '.') }}</span>
+                    <span class="block text-caption text-muted">{{ $application->assessment->category->label() }}</span>
+                  </dd>
+                </div>
+
+                @if ($tab === 'pending')
+                  <div>
+                    <dt class="text-caption text-muted">Dikirim</dt>
+                    <dd class="mt-0.5 text-caption tabular-nums text-muted">{{ $application->submitted_at?->translatedFormat('d M Y H:i') ?? '-' }}</dd>
+                  </div>
+                  <div class="col-span-2">
+                    <dt class="text-caption text-muted">Rekomendasi Sistem</dt>
+                    <dd class="mt-1">
+                      <span class="badge {{ $categoryTone }}">{{ $application->assessment->system_recommendation->recommendationLabel() }}</span>
+                    </dd>
+                  </div>
+                @else
+                  <div>
+                    <dt class="text-caption text-muted">Keputusan</dt>
+                    <dd class="mt-0.5 font-medium text-graphite">{{ $application->decision?->decision?->label() ?? '-' }}</dd>
+                  </div>
+                  <div class="col-span-2">
+                    <dt class="text-caption text-muted">Diputuskan</dt>
+                    <dd class="mt-0.5 text-caption tabular-nums text-muted">{{ $application->decision?->decided_at?->translatedFormat('d M Y H:i') ?? '-' }}</dd>
+                  </div>
+                @endif
+              </dl>
+              <a href="{{ route('assessor.applications.show', $application) }}" class="btn btn-ghost btn-sm btn-block mt-3">
+                {{ $tab === 'pending' ? 'Buka Penilaian' : 'Lihat Detail' }}
+              </a>
+            </article>
+          @endforeach
         </div>
 
         <div class="border-t border-line px-4 pb-4 sm:px-6">
